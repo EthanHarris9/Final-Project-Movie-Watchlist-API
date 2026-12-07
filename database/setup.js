@@ -131,6 +131,9 @@ Reviews.belongsTo(User, { foreignKey: 'userId' });
 Movie.hasMany(Reviews, { foreignKey: 'movieId' });
 Reviews.belongsTo(Movie, { foreignKey: 'movieId'});
 
+// Export for use in other files
+module.exports = { db, User, Movie, Watchlist, Reviews };
+
 // Create database and tables
 async function setupDatabase() {
     try {
