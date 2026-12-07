@@ -74,3 +74,64 @@ app.get('/api/movies/:id', async (req, res) => {
         res.status(500).json({ error: 'Failed to fetch movie' });
     }
 });
+
+// POST /api/movies - Create new movie
+app.post('/api/movies', async (req, res) => {
+    try {
+        const { title, description, genre, releaseYear, director } = req.body;
+        
+        const newMovie = await Movie.create({
+            title,
+            description,
+            genre,
+            releaseYear,
+            director,
+            userId: req.user.id
+        });
+        
+        res.status(201).json(newMovie);
+    } catch (error) {
+        console.error('Error creating movie:', error);
+        res.status(500).json({ error: 'Failed to create movie' });
+    }
+});
+
+// PUT /api/movies/:id - Update existing movie
+app.put('/api/movies/:id', async (req, res) => {
+    try {
+        const { title, description, genre, releaseYear, director } = req.body;
+        
+        const [updatedRowsCount] = await Movie.update(
+            { title, description, genre, releaseYear, director },
+            { where: { id: req.params.id } }
+        );
+        
+        if (updatedRowsCount === 0) {
+            return res.status(404).json({ error: 'Movie not found' });
+        }
+        
+        const updatedMovie = await Movie.findByPk(req.params.id);
+        res.json(updatedMovie);
+    } catch (error) {
+        console.error('Error updating movie:', error);
+        res.status(500).json({ error: 'Failed to update movie' });
+    }
+});
+
+// DELETE /api/movies/:id - Delete movie
+app.delete('/api/movies/:id', async (req, res) => {
+    try {
+        const deletedRowsCount = await Movie.destroy({
+            where: { id: req.params.id }
+        });
+        
+        if (deletedRowsCount === 0) {
+            return res.status(404).json({ error: 'Movie not found' });
+        }
+        
+        res.json({ message: 'Movie deleted successfully' });
+    } catch (error) {
+        console.error('Error deleting movie:', error);
+        res.status(500).json({ error: 'Failed to delete movie' });
+    }
+});
