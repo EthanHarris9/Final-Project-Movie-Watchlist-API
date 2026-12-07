@@ -45,3 +45,32 @@ app.get('/api/users', requireAuth, async (req, res) => {
         res.status(500).json({ error: 'Failed to fetch users' });
     }
 });
+
+// Movie Routes
+
+// GET /api/movies - Get all movies
+app.get('/api/movies', requireAuth, async (req, res) => {
+    try {
+        const movies = await Movie.findAll();
+        res.json(movies);
+    } catch (error) {
+        console.error('Error fetching movies:', error);
+        res.status(500).json({ error: 'Failed to fetch movies' });
+    }
+});
+
+// GET /api/movies/:id - Get movie by ID
+app.get('/api/movies/:id', async (req, res) => {
+    try {
+        const movie = await Movie.findByPk(req.params.id);
+        
+        if (!movie) {
+            return res.status(404).json({ error: 'Movie not found' });
+        }
+        
+        res.json(movie);
+    } catch (error) {
+        console.error('Error fetching movie:', error);
+        res.status(500).json({ error: 'Failed to fetch movie' });
+    }
+});
