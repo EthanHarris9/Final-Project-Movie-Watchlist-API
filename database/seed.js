@@ -77,7 +77,90 @@ async function seedDatabase() {
             }
         ]);
 
+        // Create sample watchlist entries
+         await Watchlist.bulkCreate([
+            {
+                userId: users[0].id,
+                movieId: movies[0].id,
+                status: 'watched',
+                dateAdded: new Date('2026-01-10')
+            },
+            {
+                userId: users[0].id,
+                movieId: movies[2].id,
+                status: 'unwatched',
+                dateAdded: new Date('2026-01-12')
+            },
+            {
+                userId: users[1].id,
+                movieId: movies[1].id,
+                status: 'watched',
+                dateAdded: new Date('2026-02-05')
+            },
+            {
+                userId: users[1].id,
+                movieId: movies[3].id,
+                status: 'unwatched',
+                dateAdded: new Date('2026-02-08')
+            },
+            {
+                userId: users[2].id,
+                movieId: movies[4].id,
+                status: 'watched',
+                dateAdded: new Date('2026-03-01')
+            },
+            {
+                userId: users[2].id,
+                movieId: movies[5].id,
+                status: 'unwatched',
+                dateAdded: new Date('2026-03-03')
+            }
+        ]);
+
+        // Create sample reviews
+        await Reviews.bulkCreate([
+            {
+                userId: users[0].id,
+                movieId: movies[0].id,
+                writtenReview: 'A classic science fiction movie with an unforgettable story.',
+                dateCreated: new Date('2026-01-15')
+            },
+            {
+                userId: users[0].id,
+                movieId: movies[2].id,
+                writtenReview: 'An incredible movie with impressive visuals and an emotional story.',
+                dateCreated: new Date('2026-01-20')
+            },
+            {
+                userId: users[1].id,
+                movieId: movies[1].id,
+                writtenReview: 'One of the best superhero movies ever made.',
+                dateCreated: new Date('2026-02-10')
+            },
+            {
+                userId: users[1].id,
+                movieId: movies[3].id,
+                writtenReview: 'A fantastic adventure movie that still holds up.',
+                dateCreated: new Date('2026-02-12')
+            },
+            {
+                userId: users[2].id,
+                movieId: movies[4].id,
+                writtenReview: 'A great fantasy movie with excellent world building.',
+                dateCreated: new Date('2026-03-05')
+            }
+        ]);
+
+    
+
+        console.log('Database seeded successfully!');
+        console.log('Sample users created:');
+        console.log('- ethan@example.com (Admin)');
+        console.log('- sarah@example.com (Fan)');
+        console.log('- micheal@example.com (Fan)');
+        console.log('All passwords: password123');
         
+    
 
 
     ]);
