@@ -57,10 +57,35 @@ const Movie = db.define('Movie', {
         allowNull: false
     },
     releaseYear: {
-        type: DataTypes.Integer
+        type: DataTypes.INTEGER
     },
     director: {
         type: DataTypes.STRING,
         allowNull: false
     }
 });
+
+// Define Watchlist model
+const Watchlist = db.define('Watchlist', {
+    id: {
+        type: DataTypes.INTEGER,
+        primaryKey: true,
+        autoIncrement: true
+    },
+    movieId: {
+        type: DataTypes.INTEGER,
+        allowNull: false
+    },
+    userId: {
+        type: DataTypes.INTEGER,
+        allowNull: false
+    },
+    status: {
+        type: DataTypes.STRING,
+        defaultValue: 'unwatched'
+    },
+    dateAdded: {
+        type: DataTypes.DATE
+    }
+});
+
