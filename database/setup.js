@@ -89,3 +89,28 @@ const Watchlist = db.define('Watchlist', {
     }
 });
 
+// Define Watchlist model
+const Reviews = db.define('Reviews', {
+    id: {
+        type: DataTypes.INTEGER,
+        primaryKey: true,
+        autoIncrement: true
+    },
+    movieId: {
+        type: DataTypes.INTEGER,
+        allowNull: false
+    },
+    userId: {
+        type: DataTypes.INTEGER,
+        allowNull: false
+    },
+    writtenReview: {
+        type: DataTypes.TEXT,
+        allowNull: false
+    },
+    dateCreated: {
+        type: DataTypes.DATE,
+        allowNull: false
+    }
+});
+
