@@ -151,7 +151,6 @@ async function seedDatabase() {
             }
         ]);
 
-    
 
         console.log('Database seeded successfully!');
         console.log('Sample users created:');
@@ -160,8 +159,12 @@ async function seedDatabase() {
         console.log('- micheal@example.com (Fan)');
         console.log('All passwords: password123');
         
-    
+   } catch (error) {
+        console.error('Error seeding database:', error);
+    } finally {
+        await db.close();
+    }
+}
 
-
-    ]);
+seedDatabase();
 
