@@ -28,6 +28,7 @@ const User = db.define('User', {
         type: DataTypes.STRING,
         allowNull: false
     },
+    /*
     role: {
         type: DataTypes.STRING,
         allowNull: false,
@@ -36,6 +37,7 @@ const User = db.define('User', {
             isIn: [['fan', 'admin']]
         }
     }
+    */
 });
 
 // Define Movie model

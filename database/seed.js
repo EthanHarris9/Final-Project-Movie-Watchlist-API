@@ -15,19 +15,19 @@ async function seedDatabase() {
                 name: 'Ethan Harris',
                 email: 'ethan@example.com',
                 password: hashedPassword,
-                role: 'admin'
+                //role: 'admin'
             },
             {
                 name: 'Sarah Johnson',
                 email: 'sarah@example.com',
                 password: hashedPassword,
-                role: 'fan'
+                //role: 'fan'
             },
             {
                 name: 'Michael Smith',
                 email: 'michael@example.com',
                 password: hashedPassword,
-                role: 'fan'
+                //role: 'fan'
             }
         ]);
 
