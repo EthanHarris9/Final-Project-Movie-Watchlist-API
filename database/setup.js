@@ -89,7 +89,7 @@ const Watchlist = db.define('Watchlist', {
     }
 });
 
-// Define Watchlist model
+// Define Reviews model
 const Reviews = db.define('Reviews', {
     id: {
         type: DataTypes.INTEGER,
@@ -114,3 +114,19 @@ const Reviews = db.define('Reviews', {
     }
 });
 
+// Define Relationships
+// user and watchlist
+User.hasMany(Watchlist, { foreignKey: 'userId' });
+Watchlist.belongsTo(User, { foreignKey: 'userId' });
+
+// movie and watchlist
+Movie.hasMany(Watchlist, { foreignKey: 'movieId' });
+Watchlist.belongsTo(Movie, { foreignKey: 'movieId' });
+
+// user and reviews
+User.hasMany(Reviews, { foreignKey: 'userId' });
+Reviews.belongsTo(User, { foreignKey: 'userId' });
+
+// movie and reviews
+Movie.hasMany(Reviews, { foreignKey: 'movieId' });
+Reviews.belongsTo(Movie, { foreignKey: 'movieId'});
