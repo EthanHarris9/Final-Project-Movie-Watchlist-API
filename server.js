@@ -194,3 +194,92 @@ app.delete('/api/movies/:id', async (req, res) => {
         res.status(500).json({ error: 'Failed to delete movie' });
     }
 });
+
+// Watchlist Routes
+
+// GET /api/watchlists - Get all Watchlists
+app.get('/api/watchlists', requireAuth, async (req, res) => {
+    try {
+        const watchlists = await Watchlist.findAll();
+        res.json(watchlists);
+    } catch (error) {
+        console.error('Error fetching watchlists:', error);
+        res.status(500).json({ error: 'Failed to fetch watchlists' });
+    }
+});
+
+// GET /api/watchlists/:id - Get watchlist by ID
+app.get('/api/watchlists/:id', async (req, res) => {
+    try {
+        const watchlist = await Watchlist.findByPk(req.params.id);
+        
+        if (!watchlist) {
+            return res.status(404).json({ error: 'Watchlist not found' });
+        }
+        
+        res.json(watchlist);
+    } catch (error) {
+        console.error('Error fetching watchlist:', error);
+        res.status(500).json({ error: 'Failed to fetch watchlist' });
+    }
+});
+
+// POST /api/watchlists - Create new watchlist
+app.post('/api/watchlists', async (req, res) => {
+    try {
+        const { movieId, status, dateAdded } = req.body;
+        
+        const newWatchlist = await Watchlist.create({
+            userId: req.user.id,
+            movieId,
+            status,
+            dateAdded
+        });
+        
+        res.status(201).json(newWatchlist);
+    } catch (error) {
+        console.error('Error creating watchlist:', error);
+        res.status(500).json({ error: 'Failed to create watchlist' });
+    }
+});
+
+// PUT /api/watchlists/:id - Update existing watchlist
+app.put('/api/watchlists/:id', async (req, res) => {
+    try {
+        const { movieId, status, dateAdded } = req.body;
+        
+        const [updatedRowsCount] = await Watchlist.update(
+            { movieId, status, dateAdded },
+            { where: { id: req.params.id } }
+        );
+        
+        if (updatedRowsCount === 0) {
+            return res.status(404).json({ error: 'Watchlist not found' });
+        }
+        
+        const updatedWatchlist = await Watchlist.findByPk(req.params.id);
+        res.json(updatedWatchlist);
+    } catch (error) {
+        console.error('Error updating watchlist:', error);
+        res.status(500).json({ error: 'Failed to update watchlist' });
+    }
+});
+
+// DELETE /api/watchlists/:id - Delete watchlist
+app.delete('/api/watchlists/:id', async (req, res) => {
+    try {
+        const deletedRowsCount = await Watchlist.destroy({
+            where: { id: req.params.id }
+        });
+        
+        if (deletedRowsCount === 0) {
+            return res.status(404).json({ error: 'Watchlist not found' });
+        }
+        
+        res.json({ message: 'Watchlist deleted successfully' });
+    } catch (error) {
+        console.error('Error deleting watchlist:', error);
+        res.status(500).json({ error: 'Failed to delete watchlist' });
+    }
+});
+
