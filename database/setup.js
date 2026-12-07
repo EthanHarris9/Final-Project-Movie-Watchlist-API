@@ -130,3 +130,23 @@ Reviews.belongsTo(User, { foreignKey: 'userId' });
 // movie and reviews
 Movie.hasMany(Reviews, { foreignKey: 'movieId' });
 Reviews.belongsTo(Movie, { foreignKey: 'movieId'});
+
+// Create database and tables
+async function setupDatabase() {
+    try {
+        await db.authenticate();
+        console.log('Connection to database established successfully.');
+        
+        await db.sync({ force: true });
+        console.log('Database and tables created successfully.');
+        
+        await db.close();
+    } catch (error) {
+        console.error('Unable to connect to the database:', error);
+    }
+}
+
+// Run setup if this file is executed directly
+if (require.main === module) {
+    setupDatabase();
+}
