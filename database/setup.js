@@ -37,3 +37,30 @@ const User = db.define('User', {
         }
     }
 });
+
+// Define Movie model
+const Movie = db.define('Movie', {
+    id: {
+        type: DataTypes.INTEGER,
+        primaryKey: true,
+        autoIncrement: true
+    },
+    title: {
+        type: DataTypes.STRING,
+        allowNull: false
+    },
+    description: {
+        type: DataTypes.TEXT
+    },
+    genre: {
+        type: DataTypes.STRING,
+        allowNull: false
+    },
+    releaseYear: {
+        type: DataTypes.Integer
+    },
+    director: {
+        type: DataTypes.STRING,
+        allowNull: false
+    }
+});
