@@ -283,3 +283,90 @@ app.delete('/api/watchlists/:id', async (req, res) => {
     }
 });
 
+// Review Routes
+
+// GET /api/reviews - Get all reviews
+app.get('/api/reviews', requireAuth, async (req, res) => {
+    try {
+        const reviews = await Reviews.findAll();
+        res.json(reviews);
+    } catch (error) {
+        console.error('Error fetching reviews:', error);
+        res.status(500).json({ error: 'Failed to fetch reviews' });
+    }
+});
+
+// GET /api/reviews/:id - Get review by ID
+app.get('/api/reviews/:id', async (req, res) => {
+    try {
+        const review = await Reviews.findByPk(req.params.id);
+        
+        if (!review) {
+            return res.status(404).json({ error: 'Review not found' });
+        }
+        
+        res.json(review);
+    } catch (error) {
+        console.error('Error fetching review:', error);
+        res.status(500).json({ error: 'Failed to fetch review' });
+    }
+});
+
+// POST /api/reviews - Create new review
+app.post('/api/reviews', async (req, res) => {
+    try {
+        const { movieId, writtenReview, dateCreated } = req.body;
+        
+        const newReview = await Reviews.create({
+            userId: req.user.id,
+            movieId,
+            writtenReview,
+            dateCreated
+        });
+        
+        res.status(201).json(newReview);
+    } catch (error) {
+        console.error('Error creating review:', error);
+        res.status(500).json({ error: 'Failed to create review' });
+    }
+});
+
+// PUT /api/reviews/:id - Update existing reviews
+app.put('/api/reviews/:id', async (req, res) => {
+    try {
+        const { movieId, writtenReview, dateCreated } = req.body;
+        
+        const [updatedRowsCount] = await Reviews.update(
+            { movieId, writtenReview, dateCreated },
+            { where: { id: req.params.id } }
+        );
+        
+        if (updatedRowsCount === 0) {
+            return res.status(404).json({ error: 'review not found' });
+        }
+        
+        const updatedReview = await Reviews.findByPk(req.params.id);
+        res.json(updatedReview);
+    } catch (error) {
+        console.error('Error updating review:', error);
+        res.status(500).json({ error: 'Failed to update review' });
+    }
+});
+
+// DELETE /api/reviews/:id - Delete reviews
+app.delete('/api/reviews/:id', async (req, res) => {
+    try {
+        const deletedRowsCount = await Reviews.destroy({
+            where: { id: req.params.id }
+        });
+        
+        if (deletedRowsCount === 0) {
+            return res.status(404).json({ error: 'review not found' });
+        }
+        
+        res.json({ message: 'review deleted successfully' });
+    } catch (error) {
+        console.error('Error deleting review:', error);
+        res.status(500).json({ error: 'Failed to delete review' });
+    }
+});
