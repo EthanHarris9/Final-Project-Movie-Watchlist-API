@@ -93,9 +93,9 @@ const movieValidation = [
 //  ROUTES
 
 // User Routes 
-
+/*
 // GET /api/users/profile - Get current user profile
-app.get('/api/users/profile', requireAuth, async (req, res) => {
+app.get('/api/users/profile', async (req, res) => {
     try {
         const user = await User.findByPk(req.user.id, {
             attributes: ['id', 'name', 'email'] // Don't return password
@@ -111,9 +111,10 @@ app.get('/api/users/profile', requireAuth, async (req, res) => {
         res.status(500).json({ error: 'Failed to fetch user profile' });
     }
 });
+*/
 
 // GET /api/users - Get all users
-app.get('/api/users', requireAuth, async (req, res) => {
+app.get('/api/users', async (req, res) => {
     try {
         const users = await User.findAll({
             attributes: ['id', 'name', 'email'] // Don't return passwords
@@ -126,7 +127,23 @@ app.get('/api/users', requireAuth, async (req, res) => {
     }
 });
 
-// POST /api/users - Create new movie
+// GET /api/users/:id - Get user by ID
+app.get('/api/users/:id', async (req, res) => {
+    try {
+        const users = await User.findByPk(req.params.id);
+        
+        if (!users) {
+            return res.status(404).json({ error: 'User not found' });
+        }
+        
+        res.json(users);
+    } catch (error) {
+        console.error('Error fetching user:', error);
+        res.status(500).json({ error: 'Failed to fetch user' });
+    }
+});
+
+// POST /api/users - Create new user
 app.post('/api/users', async (req, res) => {
     try {
         const { name, email, password } = req.body;
