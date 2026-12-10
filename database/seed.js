@@ -1,5 +1,5 @@
 const bcrypt = require('bcryptjs');
-const { db, User, Project, Task } = require('./setup');
+const { db, User, Movie, Watchlist, Reviews } = require('./setup');
 
 async function seedDatabase() {
     try {
