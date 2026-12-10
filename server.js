@@ -13,6 +13,22 @@ const { body, validationResult } = require('express-validator');
 // Middleware
 app.use(express.json());
 
+// Custom middleware function for validation
+const handleValidationErrors = (req, res, next) => {
+  const errors = validationResult(req);
+
+  if (!errors.isEmpty()) {
+    const errorMessages = errors.array().map(error => error.msg);
+
+    return res.status(400).json({
+      error: 'Validation Failed',
+      messages: errorMessages
+    });
+  }
+
+  next();
+};
+
 // Custom middleware function for logging
 const requestLogger = (req, res, next) => {
   const timestamp = new Date().toISOString();
@@ -26,6 +42,8 @@ const requestLogger = (req, res, next) => {
 
   next(); // Passing the control to the next middleware
 }
+
+app.use(requestLogger);
 
 // Error handling middleware
 app.use((err, req, res, next) => {
@@ -43,6 +61,34 @@ app.use((req, res) => {
         message: `${req.method} ${req.path} is not a valid endpoint`
     });
 });
+
+
+// validation rules for movie inputs
+const movieValidation = [
+  body('title')
+    .notEmpty()
+    .withMessage('novie title is required'),
+
+  body('description')
+    .notEmpty()
+    .withMessage('description is required'),
+
+  body('director')
+    .notEmpty()
+    .withMessage('director name is required'),
+
+  body('genre')
+    .notEmpty()
+    .withMessage('genre is required'),
+
+  body('releaseYear')
+    .optional()
+    .isInt({ gt: 0 })
+    .withMessage('year must be a whole number greater than 0')
+    .toFloat(),
+
+];
+
 
 //  ROUTES
 
@@ -169,7 +215,7 @@ app.get('/api/movies/:id', async (req, res) => {
 });
 
 // POST /api/movies - Create new movie
-app.post('/api/movies', async (req, res) => {
+app.post('/api/movies', movieValidation, handleValidationErrors, async (req, res) => {
     try {
         const { title, description, genre, releaseYear, director } = req.body;
         
