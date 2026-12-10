@@ -178,7 +178,11 @@ app.put('/api/users/:id', async (req, res) => {
         }
         
         const updatedUser = await User.findByPk(req.params.id);
-        res.json(updatedUser);
+        res.json({
+            id: updatedUser.id,
+            name: updatedUser.name,
+            email: updatedUser.email
+        });
     } catch (error) {
         console.error('Error updating user:', error);
         res.status(500).json({ error: 'Failed to update user' });
@@ -253,7 +257,7 @@ app.post('/api/movies', movieValidation, handleValidationErrors, async (req, res
 });
 
 // PUT /api/movies/:id - Update existing movie
-app.put('/api/movies/:id', async (req, res) => {
+app.put('/api/movies/:id', movieValidation, handleValidationErrors, async (req, res) => {
     try {
         const { title, description, genre, releaseYear, director } = req.body;
         
