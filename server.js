@@ -217,7 +217,7 @@ app.delete('/api/users/:id', async (req, res) => {
 // Movie Routes
 
 // GET /api/movies - Get all movies
-app.get('/api/movies', requireAuth, async (req, res) => {
+app.get('/api/movies', async (req, res) => {
     try {
         const movies = await Movie.findAll();
         res.json(movies);
@@ -307,7 +307,7 @@ app.delete('/api/movies/:id', async (req, res) => {
 // Watchlist Routes
 
 // GET /api/watchlists - Get all Watchlists
-app.get('/api/watchlists', requireAuth, async (req, res) => {
+app.get('/api/watchlists', async (req, res) => {
     try {
         const watchlists = await Watchlist.findAll();
         res.json(watchlists);
@@ -395,7 +395,7 @@ app.delete('/api/watchlists/:id', async (req, res) => {
 // Review Routes
 
 // GET /api/reviews - Get all reviews
-app.get('/api/reviews', requireAuth, async (req, res) => {
+app.get('/api/reviews', async (req, res) => {
     try {
         const reviews = await Reviews.findAll();
         res.json(reviews);
