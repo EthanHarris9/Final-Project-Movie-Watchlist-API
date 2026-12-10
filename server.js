@@ -47,8 +47,7 @@ const movieValidation = [
     .withMessage('movie title is required'),
 
   body('description')
-    .notEmpty()
-    .withMessage('description is required'),
+    .optional(),
 
   body('director')
     .notEmpty()
