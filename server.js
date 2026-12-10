@@ -36,38 +36,18 @@ const requestLogger = (req, res, next) => {
 
   // Log request body for POST and PUT requests
   if (req.method === 'POST' || req.method === 'PUT')
-{
-  console.log('Request Body:', JSON.stringify(req.body, null, 2));
-}
 
   next(); // Passing the control to the next middleware
 }
 
 app.use(requestLogger);
 
-// Error handling middleware
-app.use((err, req, res, next) => {
-    console.error('Unhandled error:', err);
-    res.status(500).json({ 
-        error: 'Internal server error',
-        message: process.env.NODE_ENV === 'development' ? err.message : 'Something went wrong'
-    });
-});
-
-// 404 handler
-app.use((req, res) => {
-    res.status(404).json({ 
-        error: 'Endpoint not found',
-        message: `${req.method} ${req.path} is not a valid endpoint`
-    });
-});
-
 
 // validation rules for movie inputs
 const movieValidation = [
   body('title')
     .notEmpty()
-    .withMessage('novie title is required'),
+    .withMessage('movie title is required'),
 
   body('description')
     .notEmpty()
@@ -85,7 +65,7 @@ const movieValidation = [
     .optional()
     .isInt({ gt: 0 })
     .withMessage('year must be a whole number greater than 0')
-    .toFloat(),
+    .toInt(),
 
 ];
 
@@ -142,7 +122,9 @@ app.get('/api/users', async (req, res) => {
 // GET /api/users/:id - Get user by ID
 app.get('/api/users/:id', async (req, res) => {
     try {
-        const users = await User.findByPk(req.params.id);
+        const users = await User.findByPk(req.params.id, {
+            attributes: ['id', 'name', 'email']
+        });
         
         if (!users) {
             return res.status(404).json({ error: 'User not found' });
@@ -159,15 +141,20 @@ app.get('/api/users/:id', async (req, res) => {
 app.post('/api/users', async (req, res) => {
     try {
         const { name, email, password } = req.body;
+
+        const hashedPassword = await bcrypt.hash(password, 10);
         
         const newUser = await User.create({
             name,
             email,
-            password,
-            userId: req.user.id
+            password: hashedPassword
         });
         
-        res.status(201).json(newUser);
+        res.status(201).json({
+            id: newUser.id,
+            name: newUser.name,
+            email: newUser.email
+        });
     } catch (error) {
         console.error('Error creating user:', error);
         res.status(500).json({ error: 'Failed to create user' });
@@ -178,9 +165,15 @@ app.post('/api/users', async (req, res) => {
 app.put('/api/users/:id', async (req, res) => {
     try {
         const { name, email, password } = req.body;
+
+        const updatedData = { name, email };
+
+        if (password) {
+            updatedData.password = await bcrypt.hash(password, 10);
+        }
         
         const [updatedRowsCount] = await User.update(
-            { name, email, password },
+            updatedData,
             { where: { id: req.params.id } }
         );
         
@@ -254,7 +247,6 @@ app.post('/api/movies', movieValidation, handleValidationErrors, async (req, res
             genre,
             releaseYear,
             director,
-            userId: req.user.id
         });
         
         res.status(201).json(newMovie);
@@ -339,7 +331,7 @@ app.post('/api/watchlists', async (req, res) => {
         const { movieId, status, dateAdded } = req.body;
         
         const newWatchlist = await Watchlist.create({
-            userId: req.user.id,
+            userId,
             movieId,
             status,
             dateAdded
@@ -427,7 +419,7 @@ app.post('/api/reviews', async (req, res) => {
         const { movieId, writtenReview, dateCreated } = req.body;
         
         const newReview = await Reviews.create({
-            userId: req.user.id,
+            userId,
             movieId,
             writtenReview,
             dateCreated
@@ -480,9 +472,29 @@ app.delete('/api/reviews/:id', async (req, res) => {
     }
 });
 
+// 404 handler
+app.use((req, res) => {
+    res.status(404).json({ 
+        error: 'Endpoint not found',
+        message: `${req.method} ${req.path} is not a valid endpoint`
+    });
+});
+
+// Error handling middleware
+app.use((err, req, res, next) => {
+    console.error('Unhandled error:', err);
+    res.status(500).json({ 
+        error: 'Internal server error',
+        message: process.env.NODE_ENV === 'development' ? err.message : 'Something went wrong'
+    });
+});
+
+// Export app for testing
+module.exports = app;
+
 // Only start the server when running directly, not when testing
 if (require.main === module) {
-    app.listen(port, () => {
-    console.log(`Book API server running at http://localhost:${port}/api`);
+    app.listen(PORT, () => {
+    console.log(`Book API server running at http://localhost:${PORT}`);
 });
 }
