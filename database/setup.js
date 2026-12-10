@@ -142,7 +142,7 @@ async function setupDatabase() {
         await db.authenticate();
         console.log('Connection to database established successfully.');
         
-        await db.sync({ force: true });
+        await db.sync();
         console.log('Database and tables created successfully.');
         
         await db.close();

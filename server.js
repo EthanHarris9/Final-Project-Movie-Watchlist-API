@@ -34,9 +34,6 @@ const requestLogger = (req, res, next) => {
   const timestamp = new Date().toISOString();
   console.log(`[${timestamp}] ${req.method} ${req.originalUrl}`);
 
-  // Log request body for POST and PUT requests
-  if (req.method === 'POST' || req.method === 'PUT')
-
   next(); // Passing the control to the next middleware
 }
 
@@ -328,7 +325,7 @@ app.get('/api/watchlists/:id', async (req, res) => {
 // POST /api/watchlists - Create new watchlist
 app.post('/api/watchlists', async (req, res) => {
     try {
-        const { movieId, status, dateAdded } = req.body;
+        const { userId, movieId, status, dateAdded } = req.body;
         
         const newWatchlist = await Watchlist.create({
             userId,
@@ -416,7 +413,7 @@ app.get('/api/reviews/:id', async (req, res) => {
 // POST /api/reviews - Create new review
 app.post('/api/reviews', async (req, res) => {
     try {
-        const { movieId, writtenReview, dateCreated } = req.body;
+        const { userId, movieId, writtenReview, dateCreated } = req.body;
         
         const newReview = await Reviews.create({
             userId,
