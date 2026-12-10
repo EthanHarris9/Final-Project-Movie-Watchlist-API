@@ -467,3 +467,10 @@ app.delete('/api/reviews/:id', async (req, res) => {
         res.status(500).json({ error: 'Failed to delete review' });
     }
 });
+
+// Only start the server when running directly, not when testing
+if (require.main === module) {
+    app.listen(port, () => {
+    console.log(`Book API server running at http://localhost:${port}/api`);
+});
+}
