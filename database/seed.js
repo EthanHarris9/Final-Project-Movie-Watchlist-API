@@ -156,7 +156,7 @@ async function seedDatabase() {
         console.log('Sample users created:');
         console.log('- ethan@example.com (Admin)');
         console.log('- sarah@example.com (Fan)');
-        console.log('- micheal@example.com (Fan)');
+        console.log('- michael@example.com (Fan)');
         console.log('All passwords: password123');
         
    } catch (error) {
