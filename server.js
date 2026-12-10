@@ -10,6 +10,40 @@ const PORT = process.env.PORT || 3000;
 
 const { body, validationResult } = require('express-validator');
 
+// Middleware
+app.use(express.json());
+
+// Custom middleware function for logging
+const requestLogger = (req, res, next) => {
+  const timestamp = new Date().toISOString();
+  console.log(`[${timestamp}] ${req.method} ${req.originalUrl}`);
+
+  // Log request body for POST and PUT requests
+  if (req.method === 'POST' || req.method === 'PUT')
+{
+  console.log('Request Body:', JSON.stringify(req.body, null, 2));
+}
+
+  next(); // Passing the control to the next middleware
+}
+
+// Error handling middleware
+app.use((err, req, res, next) => {
+    console.error('Unhandled error:', err);
+    res.status(500).json({ 
+        error: 'Internal server error',
+        message: process.env.NODE_ENV === 'development' ? err.message : 'Something went wrong'
+    });
+});
+
+// 404 handler
+app.use((req, res) => {
+    res.status(404).json({ 
+        error: 'Endpoint not found',
+        message: `${req.method} ${req.path} is not a valid endpoint`
+    });
+});
+
 //  ROUTES
 
 // User Routes 
