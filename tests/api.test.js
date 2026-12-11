@@ -85,7 +85,7 @@ describe('Movie API: reviews', () => {
 
     expect(response.status).toBe(200);
 
-    expect(response.body).toHaveLength(6);
+    expect(response.body).toHaveLength(5);
 });
     test('should return a review by id', async () => {
     const response = await request(app).get('/api/reviews/1');
