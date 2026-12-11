@@ -10,7 +10,7 @@ This is my final project for Application Development 1: Backened. This RESTful A
 A problem people often have is keeping track of the movies they’ve watched, want to watch, or have recommended to others. Additionally, people use different websites, applications, or personal lists to track movies they’ve watched. This API offers a simple solution by being a central hub for users to organize their movies. The target users for this API are movie enthusiasts, television viewers, and people who enjoy organizing their entertainment.
 
 ## Postman Documentation
-Link:
+Link: https://ethans-site.docs.buildwithfern.com
 
 ## Setup Instructions
 ### On GitHub:
