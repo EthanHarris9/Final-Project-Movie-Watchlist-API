@@ -92,7 +92,7 @@ describe('Movie API: reviews', () => {
   
     expect(response.status).toBe(200);
     expect(response.body).toHaveProperty('id', 1);
-    expect(response.body).toHaveProperty('status');
+    expect(response.body).toHaveProperty('writtenReview');
 });
     test('should handle error 404 when review id is not found', async () => {
     const response = await request(app).get('/api/reviews/999');
